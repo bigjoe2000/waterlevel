@@ -62,7 +62,8 @@ void loop() {
   Serial.print(" cm:");
   Serial.println(distance);
 
-  if (distance > EMPTY_DISTANCE) {
+  // NewPing returns 0 when no echo is received (target out of range), so treat that as "far"
+  if (distance == 0 || distance > EMPTY_DISTANCE) {
     digitalWrite(RED_LED_PIN, HIGH);
   } else {
     digitalWrite(RED_LED_PIN, LOW);
