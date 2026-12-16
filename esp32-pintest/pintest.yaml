@@ -1,0 +1,107 @@
+# ESP32-C3 pin tester for Home Assistant (ESPHome).
+# Each GPIO gets a switch (drives the pin) and a binary sensor (reads it back).
+# Put a jumper between two pins, toggle one in HA, and watch the other follow.
+# Skipped: GPIO11-17 (internal flash), GPIO18/19 (USB, used for flashing/logs).
+# Strapping pins GPIO2/8/9 are included; avoid driving them during reset.
+esphome:
+  name: pintest
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG   # frees GPIO20/21
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+switch:
+  - platform: gpio
+    name: "GPIO0 drive"
+    pin: {number: GPIO0, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO1 drive"
+    pin: {number: GPIO1, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO2 drive"
+    pin: {number: GPIO2, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO3 drive"
+    pin: {number: GPIO3, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO4 drive"
+    pin: {number: GPIO4, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO5 drive"
+    pin: {number: GPIO5, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO6 drive"
+    pin: {number: GPIO6, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO7 drive"
+    pin: {number: GPIO7, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO8 drive"
+    pin: {number: GPIO8, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO9 drive"
+    pin: {number: GPIO9, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO10 drive"
+    pin: {number: GPIO10, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO20 drive"
+    pin: {number: GPIO20, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO21 drive"
+    pin: {number: GPIO21, mode: {input: true, output: true}, allow_other_uses: true}
+
+binary_sensor:
+  - platform: gpio
+    name: "GPIO0 read"
+    pin: {number: GPIO0, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO1 read"
+    pin: {number: GPIO1, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO2 read"
+    pin: {number: GPIO2, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO3 read"
+    pin: {number: GPIO3, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO4 read"
+    pin: {number: GPIO4, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO5 read"
+    pin: {number: GPIO5, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO6 read"
+    pin: {number: GPIO6, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO7 read"
+    pin: {number: GPIO7, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO8 read"
+    pin: {number: GPIO8, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO9 read"
+    pin: {number: GPIO9, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO10 read"
+    pin: {number: GPIO10, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO20 read"
+    pin: {number: GPIO20, mode: {input: true, output: true}, allow_other_uses: true}
+  - platform: gpio
+    name: "GPIO21 read"
+    pin: {number: GPIO21, mode: {input: true, output: true}, allow_other_uses: true}
